@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinema Caseiro — Taylor’s Version 💖</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    text-align: center;
+    padding: 40px;
+    overflow-x: hidden;
+  }
+
+  .hidden { display: none; }
+
+  .card {
+    background: white;
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fade 0.4s ease;
+  }
+
+  button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px;
+  }
+
+  #fugir { position: absolute; }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- FASE 1 -->
+<div id="fase1" class="card">
+  <h1>🎮 Fase 1 — Ready For It?</h1>
+  <p>Esse jogo decide se você merece um cinema caseiro premium.</p>
+  <button onclick="next('fase1','fase2')">Começar o caos</button>
+</div>
+
+<!-- FASE 2 — PIPOCA -->
+<div id="fase2" class="card hidden">
+  <h1>🍿 Fase 2 — Pipoca em risco</h1>
+  <p>A pipoca só estoura se você clicar no ritmo certo.</p>
+  <p id="pipoca">🍿🍿🍿🍿🍿</p>
+  <p id="pipocaTexto">Status: fria e decepcionante</p>
+  <button onclick="pipoca()">ESTOURAR 🍿</button>
+</div>
+
+<!-- FASE 3 — SOFÁ -->
+<div id="fase3" class="card hidden">
+  <h1>🛋️ Fase 3 — Teste do sofá</h1>
+  <p>Esse sofá precisa de aprovação emocional.</p>
+  <p id="sofa">Nível de conforto: 0%</p>
+  <button onclick="sofa()">Afofar o sofá</button>
+</div>
+
+<!-- FASE 4 — QUIZ TAYLOR -->
+<div id="fase4" class="card hidden">
+  <h1>🎶 Fase 4 — Swiftie Check</h1>
+  <p id="quizPergunta"></p>
+  <div id="quizBotoes"></div>
+</div>
+
+<!-- FASE 5 — BOTÃO -->
+<div id="fase5" class="card hidden">
+  <h1>😈 Fase 5 — Último obstáculo</h1>
+  <p>Antes do convite oficial, escolha seu destino.</p>
+  <button id="fugir">Vou fingir mistério</button>
+  <button onclick="final()">Revelar o convite 💌</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="card hidden">
+  <h1>💌 Convite Oficial</h1>
+  <p>
+    Cinema caseiro comigo 🎬<br><br>
+    🍿 Pipoca de verdade<br>
+    🛋️ Sofá aprovado<br>
+    💖 Muito carinho<br>
+    💤 Pode dormir aqui, se quiser
+  </p>
+  <button onclick="posSim()">SIM 💕</button>
+  <button onclick="posNao()">Agora não 😅</button>
+</div>
+
+<!-- POS-CONVITE -->
+<div id="posFinal" class="card hidden">
+  <h1>✨ Pós-créditos — Taylor’s Version ✨</h1>
+  <p>
+    E assim como em <em>Love Story</em>,<br>
+    isso não foi um final… foi só o começo 😌💖<br><br>
+    Você disse sim,<br>
+    o sofá agradece,<br>
+    a pipoca estoura de felicidade<br>
+    e eu já tô escolhendo o cobertor mais confortável.<br><br>
+    Spoiler do próximo episódio:<br>
+    risadas, filme pausado pra comentar cenas<br>
+    e muito carinho até pegar no sono 💤✨
+  </p>
+</div>
+
+<!-- POS-NAO -->
+<div id="posNao" class="card hidden">
+  <h1>💙 Tudo bem — Taylor aprova</h1>
+  <p>
+    Nem todo <em>Love Story</em> acontece no mesmo dia.<br><br>
+    Sem pressão, sem climão,<br>
+    só carinho, respeito e um<br>
+    <em>"maybe next time"</em> bem bonito ✨<br><br>
+    Quando você quiser,<br>
+    o sofá continua aqui<br>
+    e a pipoca também 😌🍿
+  </p>
+</div>
+
+<script>
+let pipocaCount = 0;
+let sofaCount = 0;
+
+const perguntas = [
+  {
+    q: "Qual música toca quando o amor dá errado, mas com estilo?",
+    a: ["All Too Well", "Shake It Off", "ME!"],
+    c: 0
+  },
+  {
+    q: "Complete: ‘Darling, I’m a nightmare dressed like a ___’",
+    a: ["daydream", "revenge", "angel"],
+    c: 0
+  },
+  {
+    q: "Esse convite é mais vibe:",
+    a: ["Reputation", "Midnights", "Lover"],
+    c: 2
+  }
+];
+
+let quizAtual = 0;
+
+function next(atual, proxima) {
+  document.getElementById(atual).classList.add('hidden');
+  document.getElementById(proxima).classList.remove('hidden');
+}
+
+function pipoca() {
+  pipocaCount++;
+  const texto = document.getElementById('pipocaTexto');
+  if (pipocaCount < 5) texto.innerText = 'Ainda meio triste…';
+  else if (pipocaCount < 10) texto.innerText = 'Agora sim tá cheirando bem';
+  else {
+    texto.innerText = 'Pipoca PERFEITA 🍿✨';
+    setTimeout(() => next('fase2','fase3'), 800);
+  }
+}
+
+function sofa() {
+  sofaCount += 20;
+  document.getElementById('sofa').innerText = 'Nível de conforto: ' + sofaCount + '%';
+  if (sofaCount >= 100) setTimeout(() => next('fase3','fase4'), 600);
+}
+
+function carregarQuiz() {
+  const p = perguntas[quizAtual];
+  document.getElementById('quizPergunta').innerText = p.q;
+  const box = document.getElementById('quizBotoes');
+  box.innerHTML = '';
+  p.a.forEach((resp, i) => {
+    const b = document.createElement('button');
+    b.innerText = resp;
+    b.onclick = () => responderQuiz(i);
+    box.appendChild(b);
+  });
+}
+
+function responderQuiz(i) {
+  if (i === perguntas[quizAtual].c) {
+    quizAtual++;
+    if (quizAtual >= perguntas.length) next('fase4','fase5');
+    else carregarQuiz();
+  } else {
+    alert('Resposta errada. Taylor está decepcionada 😔');
+  }
+}
+
+function final() {
+  next('fase5','final');
+}
+
+function posSim() {
+  window.open('https://wa.me/5584994900845?text=Eu%20aceito%20o%20cinema%20caseiro%20🍿💖','_blank');
+  next('final','posFinal');
+}
+
+function posNao() {
+  window.open('https://wa.me/5584994900845?text=Hoje%20n%C3%A3o%2C%20mas%20amei%20o%20convite%20💙','_blank');
+  next('final','posNao');
+}
+
+const fugirBtn = document.getElementById('fugir');
+fugirBtn.addEventListener('mouseover', () => {
+  fugirBtn.style.left = Math.random() * 70 + 'vw';
+  fugirBtn.style.top = Math.random() * 70 + 'vh';
+});
+
+carregarQuiz();
+</script>
+
+</body>
+</html>
